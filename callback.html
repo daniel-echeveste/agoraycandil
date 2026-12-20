@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autorización · Ágora y Candil</title>
+<style>
+  body { margin: 0; background: #14110f; color: #e8dcc6; font: 17px/1.6 Georgia, "Palatino Linotype", serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 24px; }
+  h1, h2 { color: #d6a24a; }
+  a { color: #f0c46c; }
+</style>
+</head>
+<body>
+<main>
+<h1>Autorización recibida</h1>
+<p id="estado">Copia esta dirección completa y pégala en el comando <code>redes.py --codigo</code>:</p>
+<p><textarea id="url" rows="5" style="width:100%;font:14px monospace;background:#221d19;color:#e8dcc6;border:1px solid #6b5a40;padding:8px" readonly></textarea></p>
+<p><button id="copiar" style="font:16px Georgia,serif;padding:8px 18px;background:#d6a24a;border:0;border-radius:4px;cursor:pointer">Copiar</button></p>
+<p><a href="index.html">← Volver al inicio</a></p>
+</main>
+<script>
+  var u = document.getElementById("url");
+  u.value = location.href;
+  if (location.search.indexOf("code=") < 0) {
+    document.getElementById("estado").textContent = "Esta dirección no trae ningún código de autorización. Vuelve a intentarlo desde el ordenador del canal.";
+  }
+  document.getElementById("copiar").onclick = function () {
+    u.select(); navigator.clipboard.writeText(u.value);
+    this.textContent = "Copiado";
+  };
+</script>
+</body>
+</html>
